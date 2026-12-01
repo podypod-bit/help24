@@ -1,0 +1,22 @@
+{
+  "name": "Help24 — ช่วยเหลือฉุกเฉิน 24 ชม.",
+  "short_name": "Help24",
+  "description": "โทรสายด่วน ส่งพิกัดถึงครอบครัว หาหน่วยงานใกล้ตัว และคู่มือรับมือเหตุฉุกเฉิน",
+  "lang": "th",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF6E3",
+  "theme_color": "#FFC845",
+  "categories": ["utilities", "medical", "lifestyle"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "โทร 191 ตำรวจ", "url": "tel:191" },
+    { "name": "โทร 1669 เจ็บป่วยฉุกเฉิน", "url": "tel:1669" }
+  ]
+}

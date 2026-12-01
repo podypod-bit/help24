@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "help24",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-17",
+  "observability": { "enabled": true },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Created automatically on the first deploy (no id needed)
+  "kv_namespaces": [{ "binding": "DATA" }],
+  "ratelimits": [
+    // AI: 10 questions per minute per visitor
+    { "name": "AI_LIMIT", "namespace_id": "24001", "simple": { "limit": 10, "period": 60 } },
+    // LINE alerts: at most 3 per minute per phone
+    { "name": "ALERT_LIMIT", "namespace_id": "24002", "simple": { "limit": 3, "period": 60 } }
+  ],
+  "vars": { "AI_MODEL": "claude-haiku-5-5" }
+  // Secrets (set in dashboard › Settings › Variables, or `npx wrangler secret put NAME`):
+  //   ANTHROPIC_API_KEY          — enables the AI assistant
+  //   LINE_CHANNEL_ACCESS_TOKEN  — enables automatic LINE alerts
+  //   LINE_CHANNEL_SECRET
+}
