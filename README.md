@@ -23,7 +23,7 @@ wrangler.jsonc     ตั้งค่า Worker, KV (DATA), rate limit
 1. push โปรเจกต์นี้ขึ้น GitHub
 2. เข้า Cloudflare Dashboard › **Workers & Pages** › **Create** › **Import a repository** › เลือก repo นี้
 3. ค่า build ใช้ค่าเริ่มต้นได้เลย (Deploy command: `npx wrangler deploy`) กด **Deploy**
-   - Cloudflare จะสร้าง KV namespace ให้อัตโนมัติ
+   - ใช้ KV namespace `help24-data` ที่สร้างไว้แล้วในบัญชี (ถ้า deploy เข้าบัญชีอื่น ให้ลบ `id` ใน `wrangler.jsonc` แล้ว Cloudflare จะสร้างใหม่ให้)
    - ได้ลิงก์ `https://help24.<ชื่อบัญชี>.workers.dev`
 4. หลังจากนี้ ทุกครั้งที่ push ขึ้น branch หลัก Cloudflare จะ deploy ใหม่ให้เอง และ pull request จะได้ลิงก์ preview
 
