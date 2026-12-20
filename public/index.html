@@ -213,6 +213,110 @@ ul.info li:first-child::before{top:12px!important}
 .note{font-size:14px;font-weight:400;color:var(--muted);margin-top:8px;line-height:1.55}
 .foot{font-size:13.5px;color:var(--muted);text-align:center;margin:26px 12px 4px;line-height:1.55}
 @media (max-width:360px){.grid,.glist,.near{gap:8px}.ev{padding:12px}.ask .th{font-size:28px}.hero .th{font-size:24px}}
+/* ===== v2 — matches the Figma design (Help24 — App Design) ===== */
+:root{--tone:var(--sun);--tone-ink:var(--on-sun);--tone-sub:var(--ink2);--shadow-card:0 4px 14px rgba(140,107,26,.10);--shadow-dock:0 -4px 16px rgba(30,42,94,.08)}
+body.tone-red{--tone:var(--red);--tone-ink:#fff;--tone-sub:rgba(255,255,255,.85)}
+body.tone-tint{--tone-ink:#1E2A5E;--tone-sub:#3A4675}
+header{background:var(--tone);color:var(--tone-ink);transition:background .2s}
+header .brand small{color:var(--tone-ink);opacity:.8}
+header .langbtn{background:rgba(255,255,255,.72);color:#1E2A5E}
+.phead{margin:-18px -16px 18px;padding:4px 20px 24px;background:var(--tone);color:var(--tone-ink);border-radius:0 0 32px 32px}
+.phead .back{color:var(--tone-ink);margin:0 0 10px;padding:0}
+.phead .back .bk{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.7);margin-right:8px}
+body.tone-red .phead .back .bk{background:rgba(255,255,255,.18)}
+.phead .back span{font-size:14px;font-weight:600;opacity:.9}
+.phead .q .th{font-family:var(--fd);font-size:34px;font-weight:800;line-height:1.25;letter-spacing:-.3px}
+.phead .q .en{color:var(--tone-sub);font-size:13.5px}
+.solo-en .phead .q .en{font-family:var(--fd);font-size:34px;font-weight:800;color:var(--tone-ink)}
+.phead .ttl{display:flex;align-items:center;gap:14px}
+.phead .ttl .ib{width:62px;height:62px;border-radius:19px;display:grid;place-items:center;flex:none;background:rgba(255,255,255,.65)}
+body.tone-red .phead .ttl .ib{background:rgba(255,255,255,.18)}
+.phead .ttl .th{font-family:var(--fd);font-size:25px;font-weight:800;line-height:1.3}
+.phead .ttl .en{color:var(--tone-sub)}
+.solo-en .phead .ttl .en{font-family:var(--fd);font-size:25px;font-weight:800;color:var(--tone-ink)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.chips span{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.2);border-radius:999px;padding:4px 11px 4px 9px;font-size:13px;font-weight:600}
+.chips span.off{opacity:.6}
+.chips svg.ico{width:14px;height:14px}
+h3.sec{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+h3.sec small{font-family:var(--fb);font-size:12.5px;font-weight:400;color:var(--muted)}
+.card{box-shadow:var(--shadow-card)}
+.recip{box-shadow:var(--shadow-card)}
+.recip .ri{width:40px;height:40px;border-radius:12px;background:var(--sun-t);color:var(--brand);display:grid;place-items:center;flex:none}
+.recip .chip{background:var(--paper);font-weight:600}
+.hero .sub span{display:inline-flex;align-items:center;gap:5px}
+.hero .sub svg.ico{width:15px;height:15px}
+.ev{box-shadow:var(--shadow-card)}
+.dock{border-top:0;border-radius:26px 26px 0 0;box-shadow:var(--shadow-dock)}
+.calls{padding-top:12px}
+.callq{border-radius:16px;padding:8px 4px}
+.callq b{font-size:24px}
+.tab.on .i{background:var(--sun-t)}
+.tab.on{color:var(--brand)}
+/* call card */
+.bigcall{box-shadow:0 12px 24px -10px rgba(224,49,62,.55);border-radius:22px}
+.bigcall .num{font-size:42px;font-weight:800}
+.bigcall .phone{width:52px;height:52px}
+/* map + status */
+.mapbox{position:relative;height:110px;border-radius:14px;margin-top:10px;overflow:hidden;background:var(--blue-t,#E6EBFB);display:block;text-decoration:none}
+.mapbox i{position:absolute;background:rgba(255,255,255,.85);border-radius:4px}
+.mapbox .pinm{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:42px;height:42px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;box-shadow:0 8px 18px -6px rgba(224,49,62,.6)}
+.mapbox small{position:absolute;right:10px;bottom:8px;font-size:12px;font-weight:600;color:var(--brand);background:rgba(255,255,255,.85);padding:2px 9px;border-radius:999px}
+/* photos */
+.photos img,.photos .addph{width:96px;height:96px;border-radius:16px;object-fit:cover}
+.photos .addph{position:relative;display:grid;place-items:center;align-content:center;gap:2px;border:1.5px dashed var(--line);background:var(--surface);color:var(--brand);font-size:13px;font-weight:600;cursor:pointer;overflow:hidden}
+.photos .addph input{position:absolute;inset:0;opacity:0;cursor:pointer}
+/* contact rows (Figma: Contact Row) */
+.crow{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.crow:first-child{border-top:0}
+.crow .av{background:var(--sun);color:var(--brand)}
+.crow .nm{font-weight:600;font-size:16px;line-height:1.3}
+.crow .dt{font-size:12.5px;color:var(--muted);font-weight:400;word-break:break-word}
+.rbtn{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none;border:0;cursor:pointer;text-decoration:none}
+.rbtn.line{background:#06C755;color:#fff}.rbtn.call{background:var(--sun-t);color:var(--brand)}.rbtn.red{background:var(--red);color:#fff}.rbtn.soft{background:var(--paper);color:var(--muted)}
+.rbtn svg.ico{width:20px;height:20px}
+.crow .tools{display:flex;gap:4px;margin-top:6px}
+.crow .tools button,.crow .tools a{border:0;background:var(--paper);color:var(--ink2);border-radius:999px;padding:4px 11px;font-size:12.5px;font-weight:600;cursor:pointer;text-decoration:none}
+/* guide list (single column like Figma) */
+.glist{grid-template-columns:1fr;gap:0;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow-card)}
+.gitem{border:0;border-top:1px solid var(--line);border-radius:0;padding:11px 14px}
+.gitem:first-child{border-top:0}
+.gitem .num{font-family:var(--fd);font-weight:700;font-size:14px;color:var(--red)}
+.gitem .chev{color:var(--muted);display:flex}
+/* hotline row */
+.hl .rbtn{width:44px;height:44px}
+/* emergency card */
+.ecard{border-radius:22px;padding:18px;color:#fff;background:linear-gradient(135deg,#283887,#1E2A5E);box-shadow:0 14px 28px -14px rgba(30,42,94,.6)}
+.ecard .top{display:flex;align-items:center;gap:12px}
+.ecard .hb{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
+.ecard .nm{font-family:var(--fd);font-weight:700;font-size:19px;line-height:1.3}
+.ecard .ph{font-size:12.5px;opacity:.75}
+.ecard .blood{background:var(--sun);color:var(--brand);border-radius:14px;padding:4px 12px;text-align:center;line-height:1.1}
+.ecard .blood b{display:block;font-family:var(--fd);font-weight:800;font-size:24px}
+.ecard .blood small{font-size:10.5px;font-weight:600}
+.ecard hr{border:0;border-top:1px solid rgba(255,255,255,.15);margin:14px 0}
+.ecard .fact{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.ecard .fact span{font-size:12.5px;opacity:.7}
+.ecard .fact b{font-size:14.5px;font-weight:600;text-align:right}
+.ecard .pv{display:flex;align-items:center;gap:6px;font-size:12.5px;opacity:.7;margin-top:12px}
+.ecard .pv svg.ico{width:14px;height:14px}
+.ecard.empty{background:linear-gradient(135deg,#3A4675,#1E2A5E)}
+details.edit{margin-top:10px}
+details.edit summary{list-style:none;cursor:pointer}
+details.edit summary::-webkit-details-marker{display:none}
+.seg button.on{background:var(--brand);color:#fff}
+.nitem{box-shadow:var(--shadow-card)}
+.nitem .ic{background:var(--sun-t);color:var(--brand)}
+.cring{position:relative;width:150px;height:150px;margin:14px auto 12px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,rgba(224,49,62,.18) 0 50%,rgba(224,49,62,.10) 50% 100%)}
+.cring::before{content:"";position:absolute;width:124px;height:124px;border-radius:50%;background:var(--red);animation:pulse 1s infinite}
+.cring svg{position:absolute;width:124px;height:124px;transition:stroke-dashoffset .9s linear}
+.cring span{position:relative;font-family:var(--fd);font-size:64px;font-weight:800;color:#fff;line-height:1}
+.ovbox .th{font-family:var(--fd);font-size:22px;font-weight:800}
+.ovbox .row .btn{border-radius:16px}
+.crow .tools{flex-wrap:wrap}
+.crow .tools button,.crow .tools a{white-space:nowrap}
+.hl .rbtn.soft{width:36px;height:36px}
+.hl .rbtn.soft svg.ico{width:16px;height:16px}
 </style>
 
 </head>
@@ -225,9 +329,9 @@ ul.info li:first-child::before{top:12px!important}
 <main id="main"></main>
 <div class="dock">
   <div class="calls">
-    <a class="callq c191" href="tel:191"><b>191</b><span>ตำรวจ Police</span></a>
-    <a class="callq c1669" href="tel:1669"><b>1669</b><span>เจ็บป่วย Medical</span></a>
-    <a class="callq c199" href="tel:199"><b>199</b><span>ไฟ/งู Fire</span></a>
+    <a class="callq c191" href="tel:191"><b>191</b><span>ตำรวจ · Police</span></a>
+    <a class="callq c1669" href="tel:1669"><b>1669</b><span>เจ็บป่วย · Medical</span></a>
+    <a class="callq c199" href="tel:199"><b>199</b><span>ไฟ/งู · Fire</span></a>
   </div>
   <nav class="tabs" id="tabs"></nav>
 </div>
@@ -250,10 +354,24 @@ const I={
  cam:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
  copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>'
 };
+Object.assign(I,{
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ chevron:'<path d="m9 18 6-6-6-6"/>',
+ edit:'<path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+ trash:'<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>',
+ heart:'<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/>',
+ msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM12 8v4M12 16h.01"/>',
+ x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ warn:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3ZM12 9v4M12 17h.01"/>'
+});
+const initial=n=>(String(n||"").replace(/^[เแโใไ]+/,"").trim()[0]||"?").toUpperCase();
+const sec=(n,th,en)=>`<h3 class="sec">${n?n+". ":""}${S.lang==="en"?en:th}${S.lang==="both"?` <small>${en}</small>`:""}</h3>`;
+const back=(v,th,en)=>`<button class="back" data-act="go" data-v="${v}"><span class="bk">${ico("back",22)}</span><span>${P(th,en)}</span></button>`;
 const ico=(n,s)=>`<svg class="ico" viewBox="0 0 24 24" ${s?`style="width:${s}px;height:${s}px"`:""} aria-hidden="true">${I[n]}</svg>`;
 /* ---------- data ---------- */
 const CATS = [
- {id:"intruder",ic:"🦹",c:"#FDE2E4",th:"ผู้ร้าย / ถูกบุกรุก",en:"Intruder / Criminal",k:"คนร้าย ขโมยเข้าบ้าน งัด บุกรุก ปล้น intruder robber burglar break in",cam:1,maps:"สถานีตำรวจ",
+ {id:"intruder",ic:"🦹",c:"#FDE2E4",th:"มีคนร้าย / ถูกบุกรุก",en:"Intruder / Criminal",k:"คนร้าย ขโมยเข้าบ้าน งัด บุกรุก ปล้น intruder robber burglar break in",cam:1,maps:"สถานีตำรวจ",
   lines:[["191","ตำรวจ (เหตุด่วนเหตุร้าย)","Police emergency"]],
   doo:[["ถ้าหนีได้ ให้ออกไปที่ปลอดภัยก่อน","If you can get out safely, leave first"],["ถ้าหนีไม่ได้ ซ่อนในห้องที่ล็อกได้ ปิดเสียงมือถือ","If not, hide in a lockable room and silence your phone"],["โทร 191 พูดเบา ๆ หรือส่งข้อความพร้อมพิกัดให้ญาติ","Call 191 quietly, or send a message with your location"],["จำรูปพรรณคนร้าย เสื้อผ้า ทะเบียนรถ ทิศทางหนี","Note appearance, clothes, plate number, direction of escape"]],
   dont:[["ไม่ต่อสู้แย่งทรัพย์สิน ชีวิตสำคัญกว่า","Don't fight over belongings — your life matters more"],["ถ้ากลับบ้านแล้วเห็นร่องรอยงัดแงะ อย่าเข้าไป ให้รอตำรวจ","If you find signs of a break-in, don't go inside; wait for police"]],
@@ -396,24 +514,105 @@ function renderChrome(){
   document.documentElement.lang = S.lang==="en"?"en":"th";
   document.getElementById("langbtn").textContent = {both:"ไทย + EN",en:"EN",th:"ไทย"}[S.lang];
   document.getElementById("tagline").textContent = {both:"ช่วยเหลือฉุกเฉิน 24 ชม. / 24h help",en:"24-hour emergency help",th:"ช่วยเหลือฉุกเฉิน 24 ชั่วโมง"}[S.lang];
+  document.body.classList.toggle("tone-red", view==="alert");
+  document.body.classList.toggle("tone-tint", view==="gdetail");
+  const tone = view==="alert" ? "var(--red)" : view==="gdetail" && cat(param) ? cat(param).c : "var(--sun)";
+  document.body.style.setProperty("--tone", tone);
+  const meta=document.querySelector('meta[name="theme-color"]'); if(meta) meta.content = view==="alert" ? "#E0313E" : view==="gdetail" && cat(param) ? cat(param).c : "#FFC845";
   const active = view==="alert"?"home":view==="gdetail"?"guide":view;
   document.getElementById("tabs").innerHTML = TABS.map(t=>`<button class="tab ${active===t[0]?"on":""}" data-act="go" data-v="${t[0]}"><span class="i">${ico(t[1],26)}</span>${L(t[2],t[3])}</button>`).join("");
 }
 function go(v,p){view=v;param=p??null;render();window.scrollTo(0,0);}
 
 /* ---------- views ---------- */
+function phTitle(th,en){return `<div class="phead"><div class="q">${L(th,en)}</div></div>`;}
 function recipStrip(){
   const cs=S.contacts.filter(c=>c.name);
-  if(!cs.length) return `<button class="recip warn" data-act="go" data-v="contacts"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3ZM12 9v4M12 17h.01"/></svg><span class="grow">${L("ยังไม่มีผู้ติดต่อฉุกเฉิน — แตะเพื่อเพิ่ม","No emergency contacts yet — tap to add")}</span><b>›</b></button>`;
-  return `<button class="recip" data-act="go" data-v="contacts"><span style="color:var(--muted);display:flex">${ico("users")}</span><span class="grow">${L("แจ้งเหตุจะส่งถึง","Alerts go to")}<span style="display:block;margin-top:4px">${cs.map(c=>`<span class="chip">${esc(c.name)}${c.line?" · LINE":""}</span>`).join("")}</span></span><b class="muted">›</b></button>`;
+  if(!cs.length) return `<button class="recip warn" data-act="go" data-v="contacts">${ico("warn",22)}<span class="grow">${L("ยังไม่มีผู้ติดต่อฉุกเฉิน — แตะเพื่อเพิ่ม","No emergency contacts yet — tap to add")}</span>${ico("chevron",20)}</button>`;
+  return `<button class="recip" data-act="go" data-v="contacts"><span class="ri">${ico("users",22)}</span><span class="grow"><span class="muted" style="font-size:12.5px">${PH("แจ้งเหตุจะส่งถึง","Alerts go to")}</span><span style="display:block;margin-top:2px">${cs.map(c=>`<span class="chip">${esc(c.name)}${c.line?" · LINE":""}</span>`).join("")}</span></span><span class="muted" style="display:flex">${ico("chevron",20)}</span></button>`;
 }
 function vHome(){
-  const h=cat("intruder");
-  return `<div class="ask">${L("เกิดอะไรขึ้น?","What's happening?")}</div>${recipStrip()}
-  <button class="hero" data-ev="intruder"><span class="top"><span class="ic">${svgP(CI.intruder[0],42,"#fff")}</span><span class="grow">${L("มีคนร้าย / ถูกบุกรุก","Intruder / Criminal")}</span></span><span class="sub"><span>${P("ถ่ายรูป","Photo")}</span><span>${P("ส่งพิกัด","Location")}</span><span>${P("โทร 191","Call 191")}</span></span></button>
+  return `<div class="phead"><div class="q">${L("เกิดอะไรขึ้น?","What's happening?")}</div><div style="font-size:13px;color:var(--tone-sub);margin-top:4px">${P("แตะ 1 ครั้ง = แจ้งเหตุ · กดค้าง = ดูวิธีรับมือ","Tap once to alert · hold for the guide")}</div></div>
+  ${recipStrip()}
+  <button class="hero" data-ev="intruder"><span class="top"><span class="ic">${svgP(CI.intruder[0],42,"#fff")}</span><span class="grow">${L("มีคนร้าย / ถูกบุกรุก","Intruder / Criminal")}</span></span><span class="sub"><span>${ico("cam")}${P("ถ่ายรูป","Photo")}</span><span>${ico("pin")}${P("ส่งพิกัด","Location")}</span><span>${ico("phone")}${P("โทร 191","Call 191")}</span></span></button>
   <div class="grid">${HOME.map(id=>{const c=cat(id);return `<button class="ev" data-ev="${id}"><span class="ic" style="background:${c.c}">${cIco(c,34)}</span>${L(c.th,c.en)}</button>`;}).join("")}</div>
-  <p class="hint">${PH("แตะ 1 ครั้ง = แจ้งเหตุ · กดค้าง = ดูวิธีรับมือ","Tap = send alert · Hold = view guide")}</p>
   <div class="foot">${PH("เหตุอันตรายต่อชีวิต โทร 191 / 1669 / 199 ก่อนเสมอ","If life is in danger, call 191 / 1669 / 199 first")}</div>`;
+}
+function contactRow(x,i,tools){
+  return `<div class="crow"><span class="av">${esc(initial(x.name))}</span><div class="grow"><div class="nm">${esc(x.name)}${x.rel?` <span class="muted" style="font-weight:400;font-size:13px">· ${esc(x.rel)}</span>`:""}</div><div class="dt">${esc([x.phone,x.line&&"LINE: "+x.line].filter(Boolean).join(" · "))}</div>${tools?`<div class="tools"><a href="${lineShare(P("🧪 ทดสอบระบบแจ้งเหตุ Help24 — ถ้าได้รับข้อความนี้ แปลว่าคุณเป็นผู้ติดต่อฉุกเฉินของฉัน","🧪 Help24 test — if you got this, you're my emergency contact"))}" target="_blank" rel="noopener">${P("ทดสอบส่ง","Test")}</a><button data-act="editc" data-i="${i}">${P("แก้ไข","Edit")}</button><button data-act="delc" data-i="${i}">${P("ลบ","Remove")}</button></div>`:""}</div>${x.line?`<a class="rbtn line" href="${lineChat(x.line)}" target="_blank" rel="noopener" aria-label="LINE ${esc(x.name)}">${ico("msg")}</a>`:""}${x.phone?`<a class="rbtn call" href="tel:${esc(x.phone)}" aria-label="${P("โทร","Call")} ${esc(x.name)}">${ico("phone")}</a>`:""}</div>`;
+}
+function vAlert(){
+  const a=alertState, c=cat(a.id), cs=S.contacts.filter(x=>x.name), msg=buildMsg();
+  const now=new Date().toLocaleTimeString(S.lang==="en"?"en-GB":"th-TH",{hour:"2-digit",minute:"2-digit"});
+  const chip=(on,ic,th,en)=>`<span class="${on?"":"off"}">${ico(on?"check":ic)}${P(th,en)}</span>`;
+  const locBox = a.lat ? `<div class="status ok">${P("ได้พิกัดแล้ว","Location found")} (±${Math.round(a.acc||0)} ${P("ม.","m")})</div>
+      <a class="mapbox" href="https://www.google.com/maps/search/?api=1&query=${a.lat},${a.lng}" target="_blank" rel="noopener"><i style="left:-20px;top:38px;width:440px;height:13px;transform:rotate(-7deg)"></i><i style="left:-20px;top:80px;width:440px;height:9px;transform:rotate(4deg)"></i><i style="left:30%;top:-20px;width:12px;height:160px;transform:rotate(12deg)"></i><i style="left:72%;top:-20px;width:9px;height:160px;transform:rotate(-6deg)"></i><span class="pinm">${ico("pin",22)}</span><small>${P("เปิดแผนที่","Open map")}</small></a>`
+    : a.locTried ? `<div class="status bad">${P("หาพิกัดไม่ได้ — อนุญาตให้เบราว์เซอร์ใช้ตำแหน่ง แล้วกดลองอีกครั้ง หรือพิมพ์จุดสังเกตด้านล่าง","Couldn't get GPS — allow location for this site and try again, or type a landmark below")}</div><button class="btn b-soft b-sm" style="margin-top:8px" data-act="relocate">${P("ลองหาพิกัดอีกครั้ง","Try again")}</button>`
+    : `<div class="status">${P("กำลังหาพิกัด GPS...","Getting GPS location...")}</div>`;
+  const nums=cs.map(x=>x.phone).filter(Boolean);
+  return `<div class="phead">${back("home","กลับหน้าแรก","Back")}
+    <div class="ttl"><span class="ib">${svgP(CI[c.id][0],36,"#fff")}</span><div class="grow">${L(c.th,c.en)}<div style="font-size:12.5px;color:var(--tone-sub)">${P("แจ้งเหตุเวลา","Started")} ${now}</div></div></div>
+    <div class="chips">${chip(!!a.lat,"pin","พิกัด","Location")}${c.cam?chip(a.photos.length>0,"cam","รูปถ่าย","Photos"):""}${chip(!!a.shared,"send","ส่ง LINE","LINE")}${chip(false,"phone","โทร "+c.lines[0][0],"Call "+c.lines[0][0])}</div></div>
+  ${sec(1,"โทรหน่วยงาน","Call for help")}
+  ${c.lines.slice(0,2).map((l,i)=>`<a class="bigcall ${i?"alt":""}" href="tel:${l[0]}"><span class="num">${l[0]}</span><span class="grow">${L(l[1],l[2])}</span><span class="phone">${ico("phone",26)}</span></a>`).join("")}
+  ${sec(2,"ตำแหน่ง","Location")}
+  <div class="card">${locBox}
+    <label class="f">${L("จุดสังเกต / ลิงก์ตำแหน่ง","Landmark / location link")}</label>
+    <input class="inp" data-in="place" value="${esc(a.place)}" placeholder="${esc(PH("เช่น หน้าเซเว่น ซอย 5","e.g. near 7-Eleven, Soi 5"))}">
+    <label class="f">${L("รายละเอียดเพิ่ม (ไม่บังคับ)","More details (optional)")}</label>
+    <input class="inp" data-in="note" value="${esc(a.note)}" placeholder="${esc(PH("เช่น คนร้าย 2 คน ใส่เสื้อดำ","e.g. 2 people, black shirts"))}">
+  </div>
+  ${c.cam?`${sec(3,"รูปถ่ายหลักฐาน","Photos")}
+  <div class="photos" style="margin-top:0">${a.photos.map(u=>`<img src="${u}" alt="">`).join("")}<label class="addph">${ico(a.photos.length?"cross":"cam",24)}<span>${P(a.photos.length?"ถ่ายเพิ่ม":"ถ่ายรูป",a.photos.length?"Add":"Camera")}</span><input type="file" accept="image/*" capture="environment" data-act="photo"></label></div>
+  ${a.files.length&&canShareFiles(a.files)?`<button class="btn b-line" style="margin-top:10px" data-act="sharephotos">${ico("send")} ${L("ส่งรูป + ข้อความ ทาง LINE / แอปอื่น","Share photos + message via LINE / other apps")}</button>`:""}
+  <p class="note">${P("ถ้าอันตราย ข้ามขั้นนี้ได้เลย","Skip this if it isn't safe")}${a.files.length&&!canShareFiles(a.files)?P(" · เครื่องนี้ส่งรูปจากเว็บไม่ได้ ให้แนบรูปเองในแชต LINE"," · This browser can't share photos; attach them in the LINE chat"):""}</p>`:""}
+  ${sec(c.cam?4:3,"แจ้งผู้ติดต่อ","Notify contacts")}
+  <div class="card stack">
+    <div class="msg">${esc(msg)}</div>
+    <a class="btn b-line" data-act="markshared" href="${lineShare(msg)}" target="_blank" rel="noopener">${ico("send")} ${L("ส่งทาง LINE (เลือกแชตแล้วกดส่ง)","Send via LINE (pick a chat, tap send)")}</a>
+    ${nums.length?`<a class="btn b-soft" href="${smsLink(nums,msg)}">${ico("msg")} ${L(`SMS ถึงผู้ติดต่อทั้งหมด (${nums.length})`,`SMS all contacts (${nums.length})`)}</a>`:""}
+    <button class="btn b-soft" data-act="copymsg">${ico("copy")} ${L("คัดลอกข้อความ","Copy message")}</button>
+    ${cs.length?`<div>${cs.map((x,i)=>contactRow(x,i,false)).join("")}</div>`:`<button class="recip warn" data-act="go" data-v="contacts">${ico("alert")} <span class="grow">${L("เพิ่มผู้ติดต่อฉุกเฉินเพื่อส่งได้เร็วขึ้น","Add emergency contacts for faster alerts")}</span></button>`}
+  </div>
+  ${sec(0,"ทำทันที","Do now")}
+  <div class="card sec-do"><ol class="steps">${c.doo.map(d=>`<li>${L(d[0],d[1])}</li>`).join("")}</ol></div>
+  <a class="btn b-soft" style="margin-top:12px" href="${mapsQ(nearQ(c.maps))}" target="_blank" rel="noopener">${ico("pin")} ${L(`หา${c.maps}ใกล้ที่สุด`,"Find the nearest one")}</a>
+  <button class="btn b-soft" style="margin-top:10px" data-act="gd" data-id="${c.id}">${ico("book")} ${L("ดูคู่มือฉบับเต็ม","Full guide")}</button>`;
+}
+function vNear(){
+  return `${phTitle("หน่วยงานใกล้ฉัน","Help near me")}
+  <div class="card" style="margin-bottom:12px">
+    <label class="f" style="margin-top:0">${L("ค้นหาจาก","Search by")}</label>
+    <select class="inp" data-act="prov"><option value="">${esc(PH("ตำแหน่งปัจจุบัน (GPS ใน Google Maps)","My location (GPS in Google Maps)"))}</option>${PROV.map(p=>`<option ${S.prov===p?"selected":""}>${p}</option>`).join("")}</select>
+    <p class="note">${P("แตะหมวดด้านล่าง Google Maps จะเปิดและเรียงสถานที่จากใกล้ไปไกล พร้อมเส้นทางและเบอร์โทร ถ้า GPS ใช้ไม่ได้ ให้เลือกจังหวัด","Tap a category: Google Maps opens nearby places sorted by distance, with directions and phone numbers. If GPS fails, pick a province.")}</p>
+  </div>
+  <div class="near">${NEAR.map((n,i)=>`<a class="nitem" href="${mapsQ(nearQ(n[1]))}" target="_blank" rel="noopener"><span class="ic">${svgP(NI[i],28)}</span><span class="grow">${L(n[1],n[2])}</span></a>`).join("")}</div>`;
+}
+function vGuide(){
+  return `${phTitle("คู่มือรับมือ 16 หมวด","Emergency guide — 16 topics")}
+  <div class="search">${ico("search",20)}<input class="inp" data-act="gsearch" value="${esc(param||"")}" placeholder="${esc(PH("พิมพ์สิ่งที่เกิดขึ้น เช่น ยางแตก","Type what happened, e.g. snake"))}"></div>
+  <div class="glist" id="glist">${guideItems(param||"")}</div>`;
+}
+function guideItems(q){
+  q=q.trim().toLowerCase();
+  const list=CATS.filter(c=>!q||(c.th+" "+c.en+" "+c.k).toLowerCase().includes(q)||q.split(/\s+/).some(w=>w&&(c.th+" "+c.en+" "+c.k).toLowerCase().includes(w)));
+  if(!list.length) return `<div style="padding:16px">${L("ไม่พบหมวดที่ตรงกัน ลองคำอื่น หรือถาม AI","No match — try other words, or Ask AI")}</div>`;
+  return list.map(c=>`<button class="gitem" data-act="gd" data-id="${c.id}"><span class="ic" style="background:${c.c}">${cIco(c,30)}</span><span class="grow">${L(c.th,c.en)}</span><span class="num">${c.lines[0][0]}</span><span class="chev">${ico("chevron",18)}</span></button>`).join("");
+}
+function vGDetail(){
+  const c=cat(param);
+  return `<div class="phead">${back("guide","เลือกเหตุอื่น","Other topics")}
+    <div class="ttl"><span class="ib">${cIco(c,38)}</span><div class="grow">${L(c.th,c.en)}</div></div></div>
+  ${sec(0,"สายด่วน","Hotlines")}
+  <div class="card" style="padding-top:8px;padding-bottom:8px">${c.lines.map(l=>`<div class="hl"><span class="n">${l[0]}</span><span class="grow">${L(l[1],l[2])}</span><button class="rbtn soft" data-act="cp" data-t="${l[0]}" aria-label="${P("คัดลอก","Copy")} ${l[0]}">${ico("copy")}</button><a class="rbtn red" href="tel:${l[0]}" aria-label="${P("โทร","Call")} ${l[0]}">${ico("phone")}</a></div>`).join("")}</div>
+  <button class="btn b-red" style="margin-top:12px" data-ev="${c.id}">${ico("alert")} ${L("แจ้งเหตุนี้ถึงผู้ติดต่อ","Alert my contacts")}</button>
+  <a class="btn b-soft" style="margin-top:10px" href="${mapsQ(nearQ(c.maps))}" target="_blank" rel="noopener">${ico("pin")} ${L(`หา${c.maps}ใกล้ที่สุด`,"Find the nearest one")}</a>
+  ${sec(0,"สิ่งที่ต้องทำทันที","Do now")}
+  <div class="card sec-do"><ol class="steps">${c.doo.map(d=>`<li>${L(d[0],d[1])}</li>`).join("")}</ol></div>
+  ${sec(0,"สิ่งที่ห้ามทำ","Don't")}
+  <div class="card sec-dont"><ul class="steps dont">${c.dont.map(d=>`<li>${L(d[0],d[1])}</li>`).join("")}</ul></div>
+  ${sec(0,"ข้อมูลที่ต้องบอกเจ้าหน้าที่","Tell the operator")}
+  <div class="card sec-info"><ul class="steps info">${c.info.map(d=>`<li>${L(d[0],d[1])}</li>`).join("")}</ul></div>`;
 }
 function buildMsg(){
   const a=alertState, c=cat(a.id), me=S.me||{}, en=S.lang==="en";
@@ -432,80 +631,9 @@ function buildMsg(){
   L1.push("— Help24");
   return L1.join("\n");
 }
-function vAlert(){
-  const a=alertState, c=cat(a.id), cs=S.contacts.filter(x=>x.name), msg=buildMsg();
-  const locBox = a.lat ? `<div class="status ok">${P("ได้พิกัดแล้ว","Location found")} (±${Math.round(a.acc||0)} m)</div>`
-    : a.locTried ? `<div class="status bad">${P("หาพิกัดไม่ได้ — อนุญาตให้เบราว์เซอร์ใช้ตำแหน่ง แล้วกดลองอีกครั้ง หรือพิมพ์จุดสังเกตด้านล่าง","Couldn't get GPS — allow location for this site and try again, or type a landmark below")}</div><button class="btn b-soft b-sm" style="margin-top:8px" data-act="relocate">${P("ลองหาพิกัดอีกครั้ง","Try again")}</button><a class="btn b-soft b-sm" style="margin-top:8px" href="https://www.google.com/maps/@?api=1&map_action=map">${ico("pin")} ${P("เปิด Google Maps","Open Google Maps")}</a>`
-    : `<div class="status">${P("กำลังหาพิกัด GPS...","Getting GPS location...")}</div>`;
-  const nums=cs.map(x=>x.phone).filter(Boolean);
-  return `<button class="back" data-act="go" data-v="home">${ico("back",20)} ${P("กลับ","Back")}</button>
-  <div class="alerthead"><span class="ic" style="width:62px;height:62px;border-radius:19px;background:${c.c};display:grid;place-items:center">${cIco(c,38)}</span><div class="grow">${L(c.th,c.en)}</div></div>
-  <h3>1. ${P("โทรหน่วยงาน","Call for help")}</h3>
-  ${c.lines.slice(0,2).map((l,i)=>`<a class="bigcall ${i?"alt":""}" href="tel:${l[0]}"><span class="num">${l[0]}</span><span class="grow">${L(l[1],l[2])}</span><span class="phone">${ico("phone")}</span></a>`).join("")}
-  <p class="note">${P("ถ้าปุ่มโทรไม่ทำงาน ให้กดโทรเบอร์ตัวใหญ่ด้วยตัวเอง","If the call button doesn't work, dial the big number yourself")}</p>
-  <h3>2. ${P("ตำแหน่ง","Location")}</h3>
-  <div class="card">${locBox}
-    <label class="f">${L("จุดสังเกต / ลิงก์ตำแหน่ง","Landmark / location link")}</label>
-    <input class="inp" data-in="place" value="${esc(a.place)}" placeholder="${esc(PH("เช่น หน้าเซเว่น ซอย 5","e.g. near 7-Eleven, Soi 5"))}">
-    <label class="f">${L("รายละเอียดเพิ่ม (ไม่บังคับ)","More details (optional)")}</label>
-    <input class="inp" data-in="note" value="${esc(a.note)}" placeholder="${esc(PH("เช่น คนร้าย 2 คน ใส่เสื้อดำ","e.g. 2 people, black shirts"))}">
-  </div>
-  ${c.cam?`<h3>3. ${P("ถ่ายรูปหลักฐาน","Take photos")}</h3>
-  <div class="card"><label class="btn b-dark filebtn">${ico("cam")} ${L(a.photos.length?"ถ่ายเพิ่ม":"เปิดกล้องถ่ายรูป",a.photos.length?"Take another":"Open camera")}<input type="file" accept="image/*" capture="environment" data-act="photo"></label>
-  <div class="photos">${a.photos.map(u=>`<img src="${u}" alt="">`).join("")}</div>
-  ${a.files.length&&canShareFiles(a.files)?`<button class="btn b-line" style="margin-top:10px" data-act="sharephotos">${ico("send")} ${L("ส่งรูป + ข้อความ ทาง LINE / แอปอื่น","Share photos + message via LINE / other apps")}</button>`:""}
-  <p class="note">${P("ถ้าอันตราย ข้ามขั้นนี้ได้เลย","Skip this if it isn't safe")}${a.files.length&&!canShareFiles(a.files)?P(" · เครื่องนี้ส่งรูปจากเว็บไม่ได้ ให้แนบรูปเองในแชต LINE"," · This browser can't share photos; attach them in the LINE chat"):""}</p></div>`:""}
-  <h3>${c.cam?4:3}. ${P("ส่งถึงผู้ติดต่อ","Notify your contacts")}</h3>
-  <div class="card stack">
-    <div class="msg">${esc(msg)}</div>
-    <a class="btn b-line" href="${lineShare(msg)}" target="_blank" rel="noopener">${L("ส่งทาง LINE (เลือกแชตแล้วกดส่ง)","Send via LINE (pick a chat, tap send)")}</a>
-    ${nums.length?`<a class="btn b-soft" href="${smsLink(nums,msg)}">${ico("chat")} ${L(`SMS ถึงผู้ติดต่อทั้งหมด (${nums.length})`,`SMS all contacts (${nums.length})`)}</a>`:""}
-    <button class="btn b-soft" data-act="copymsg">${ico("copy")} ${L("คัดลอกข้อความ","Copy message")}</button>
-    ${cs.length?cs.map(x=>`<div class="row"><span class="av">${esc(x.name.slice(0,1))}</span><span class="grow"><b>${esc(x.name)}</b> <span class="muted">${esc(x.rel||"")}</span><br><span class="muted">${esc(x.phone||"")}</span></span>${x.line?`<a class="btn b-line b-sm" href="${lineChat(x.line)}" target="_blank" rel="noopener">LINE</a>`:""}${x.phone?telBtn(x.phone,"b-soft"):""}</div>`).join(""):`<button class="recip warn" data-act="go" data-v="contacts">⚠️ <span class="grow">${L("เพิ่มผู้ติดต่อฉุกเฉินเพื่อส่งได้เร็วขึ้น","Add emergency contacts for faster alerts")}</span></button>`}
-  </div>
-  <h3>${P("ทำทันที","Do now")}</h3>
-  <div class="card sec-do"><ol class="steps">${c.doo.map(d=>`<li>${L(d[0],d[1])}</li>`).join("")}</ol></div>
-  <a class="btn b-soft" style="margin-top:12px" href="${mapsQ(nearQ(c.maps))}" target="_blank" rel="noopener">${ico("pin")} ${L(`หา${c.maps}ใกล้ที่สุด`,"Find the nearest one")}</a>
-  <button class="btn b-soft" style="margin-top:10px" data-act="gd" data-id="${c.id}">${ico("book")} ${L("ดูคู่มือฉบับเต็ม","Full guide")}</button>`;
-}
-function vNear(){
-  return `<h2>${L("หน่วยงานใกล้ฉัน","Help near me")}</h2>
-  <div class="card" style="margin-bottom:12px">
-    <label class="f" style="margin-top:0">${L("ค้นหาจาก","Search by")}</label>
-    <select class="inp" data-act="prov"><option value="">${esc(PH("ตำแหน่งปัจจุบัน (GPS ใน Google Maps)","My location (GPS in Google Maps)"))}</option>${PROV.map(p=>`<option ${S.prov===p?"selected":""}>${p}</option>`).join("")}</select>
-    <p class="note">${P("แตะหมวดด้านล่าง Google Maps จะเปิดและเรียงสถานที่จากใกล้ไปไกล พร้อมเส้นทางและเบอร์โทร ถ้า GPS ใช้ไม่ได้ ให้เลือกจังหวัด","Tap a category: Google Maps opens nearby places sorted by distance, with directions and phone numbers. If GPS fails, pick a province.")}</p>
-  </div>
-  <div class="near">${NEAR.map((n,i)=>`<a class="nitem" href="${mapsQ(nearQ(n[1]))}" target="_blank" rel="noopener"><span class="ic">${svgP(NI[i],28)}</span><span class="grow">${L(n[1],n[2])}</span></a>`).join("")}</div>`;
-}
-function vGuide(){
-  return `<h2>${L("คู่มือรับมือเหตุ 16 หมวด","Emergency guide — 16 topics")}</h2>
-  <div class="search">${ico("search",20)}<input class="inp" data-act="gsearch" value="${esc(param||"")}" placeholder="${esc(PH("พิมพ์สิ่งที่เกิดขึ้น เช่น ยางแตก","Type what happened, e.g. snake"))}"></div>
-  <div class="glist" id="glist">${guideItems(param||"")}</div>`;
-}
-function guideItems(q){
-  q=q.trim().toLowerCase();
-  const list=CATS.filter(c=>!q||(c.th+" "+c.en+" "+c.k).toLowerCase().includes(q)||q.split(/\s+/).some(w=>w&&(c.th+" "+c.en+" "+c.k).toLowerCase().includes(w)));
-  if(!list.length) return `<div class="card" style="grid-column:1/-1">${L("ไม่พบหมวดที่ตรงกัน ลองคำอื่น หรือถาม AI","No match — try other words, or Ask AI")}</div>`;
-  return list.map(c=>`<button class="gitem" data-act="gd" data-id="${c.id}"><span class="ic" style="background:${c.c}">${cIco(c,30)}</span><span class="grow">${L(c.th,c.en)}</span></button>`).join("");
-}
-function vGDetail(){
-  const c=cat(param);
-  return `<button class="back" data-act="go" data-v="guide">${ico("back",20)} ${P("เลือกเหตุอื่น","Other topics")}</button>
-  <div class="alerthead" style="background:${c.c};color:#16202D"><span class="ic" style="width:62px;height:62px;border-radius:19px;background:rgba(255,255,255,.65);display:grid;place-items:center">${cIco(c,38)}</span><div class="grow">${L(c.th,c.en).replace('class="en"','class="en" style="color:#4A5566"')}</div></div>
-  <h3>${P("สายด่วน","Hotlines")}</h3>
-  <div class="card">${c.lines.map(l=>`<div class="hl"><span class="n">${l[0]}</span><span class="grow">${L(l[1],l[2])}</span><a class="btn b-red b-sm" href="tel:${l[0]}">${P("โทร","Call")}</a><button class="btn b-soft b-sm" data-act="cp" data-t="${l[0]}">📋</button></div>`).join("")}</div>
-  <a class="btn b-soft" style="margin-top:10px" href="${mapsQ(nearQ(c.maps))}" target="_blank" rel="noopener">${ico("pin")} ${L(`หา${c.maps}ใกล้ที่สุด`,"Find the nearest one")}</a>
-  <button class="btn b-red" style="margin-top:10px" data-ev="${c.id}">${ico("alert")} ${L("แจ้งเหตุนี้ถึงผู้ติดต่อ","Alert my contacts")}</button>
-  <h3>${P("สิ่งที่ต้องทำทันที","Do now")}</h3>
-  <div class="card sec-do"><ol class="steps">${c.doo.map(d=>`<li>${L(d[0],d[1])}</li>`).join("")}</ol></div>
-  <h3>${P("สิ่งที่ห้ามทำ","Don't")}</h3>
-  <div class="card sec-dont"><ul class="steps dont">${c.dont.map(d=>`<li>${L(d[0],d[1])}</li>`).join("")}</ul></div>
-  <h3>${P("ข้อมูลที่ต้องบอกเจ้าหน้าที่","Tell the operator")}</h3>
-  <div class="card sec-info"><ul class="steps info">${c.info.map(d=>`<li>${L(d[0],d[1])}</li>`).join("")}</ul></div>`;
-}
 function vAI(){
   const sugs=[["ยางแตกบนทางด่วน ทำยังไง","Flat tyre on the expressway"],["งูเข้าบ้าน","Snake in my house"],["โดนหลอกโอนเงิน","I was scammed into a transfer"],["คนในบ้านหมดสติ","Someone collapsed at home"]];
-  return `<h2>${L("ผู้ช่วย AI","AI assistant")}</h2>
+  return `${phTitle("ผู้ช่วย AI","AI assistant")}
   <div class="card">
     <p class="note" style="margin-top:0">${P("เล่าสถานการณ์ แล้วรับคำแนะนำทีละขั้นตอน · ใช้เฉพาะเบอร์ในแอป · ถ้าอันตรายต่อชีวิต โทร 191 / 1669 / 199 ก่อน","Describe what's happening for step-by-step help · Uses only numbers listed in the app · If life is in danger, call 191 / 1669 / 199 first")}</p>
     <div class="chat" id="chat">${chat.length?chat.map(m=>`<div class="bub ${m.role==="user"?"me":"ai"}">${esc(m.content)}</div>`).join(""):""}</div>
@@ -516,15 +644,20 @@ function vAI(){
   <div id="ainote"></div>`;
 }
 function vContacts(){
-  const me=S.me||{}, cs=S.contacts;
-  return `<h2>${L("ผู้ติดต่อฉุกเฉิน","Emergency contacts")}</h2>
-  <div class="card">
-    ${cs.length?cs.map((x,i)=>`<div class="ct"><span class="av">${esc((x.name||"?").slice(0,1))}</span><div class="grow"><b>${esc(x.name)}</b> <span class="muted">${esc(x.rel||"")}</span><div class="muted" style="font-size:15px">${esc(x.phone||"-")}${x.line?` · LINE: ${esc(x.line)}`:""}</div>
-      <div class="ctact">${x.phone?telBtn(x.phone,"b-soft"):""}${x.line?`<a class="btn b-line b-sm" href="${lineChat(x.line)}" target="_blank" rel="noopener">${P("แชต LINE","LINE chat")}</a>`:""}<a class="btn b-soft b-sm" href="${lineShare(P("🧪 ทดสอบระบบแจ้งเหตุ Help24 — ถ้าได้รับข้อความนี้ แปลว่าคุณเป็นผู้ติดต่อฉุกเฉินของฉัน","🧪 Help24 test — if you got this, you're my emergency contact"))}" target="_blank" rel="noopener">${P("ทดสอบส่ง","Test")}</a><button class="btn b-soft b-sm" data-act="editc" data-i="${i}">✏️</button><button class="btn b-soft b-sm" data-act="delc" data-i="${i}">🗑️</button></div></div></div>`).join(""):`<p class="muted" style="margin:0">${P("ยังไม่มีผู้ติดต่อ","No contacts yet")}</p>`}
-    ${cs.length<5?`<button class="btn b-red" style="margin-top:12px" data-act="editc" data-i="-1">${ico("cross")} ${L(`เพิ่มผู้ติดต่อ (${cs.length}/5)`,`Add contact (${cs.length}/5)`)}</button>`:""}
+  const me=S.me||{}, cs=S.contacts, has=me.name||me.blood||me.allergy||me.cond||me.meds;
+  const fact=(th,en,v)=>v?`<div class="fact"><span>${PH(th,en)}</span><b>${esc(v)}</b></div>`:"";
+  return `${phTitle("ผู้ติดต่อฉุกเฉิน","Emergency contacts")}
+  ${sec(0,"คนที่จะได้รับแจ้งเหตุ","Who gets your alerts")}
+  <div class="card" style="padding-top:4px;padding-bottom:4px">${cs.length?cs.map((x,i)=>contactRow(x,i,true)).join(""):`<p class="muted" style="margin:12px 0">${P("ยังไม่มีผู้ติดต่อ เพิ่มคนที่ควรรู้เมื่อคุณเกิดเหตุ","No contacts yet — add the people who should know")}</p>`}</div>
+  ${cs.length<5?`<button class="btn" style="margin-top:12px;background:var(--sun);color:var(--brand)" data-act="editc" data-i="-1">${ico("cross")} ${L(`เพิ่มผู้ติดต่อ (${cs.length}/5)`,`Add contact (${cs.length}/5)`)}</button>`:""}
+  ${sec(0,"บัตรข้อมูลฉุกเฉิน","My emergency card")}
+  <div class="ecard ${has?"":"empty"}">
+    <div class="top"><span class="hb">${ico("heart",24)}</span><div class="grow"><div class="nm">${esc(me.name||P("ยังไม่ได้ใส่ชื่อ","No name yet"))}</div><div class="ph">${esc(me.phone||P("แตะ \"แก้ไขบัตรข้อมูล\" เพื่อกรอก","Tap \"Edit card\" to fill in"))}</div></div>${me.blood?`<div class="blood"><b>${esc(me.blood)}</b><small>${P("กรุ๊ปเลือด","Blood")}</small></div>`:""}</div>
+    ${me.allergy||me.cond||me.meds?`<hr>${fact("แพ้ยา/อาหาร","Allergies",me.allergy)}${fact("โรคประจำตัว","Conditions",me.cond)}${fact("ยาที่ใช้ประจำ","Medication",me.meds)}`:""}
+    <div class="pv">${ico("check")}${PH("เก็บในเครื่องนี้เท่านั้น · ใส่ในข้อความแจ้งเหตุอัตโนมัติ","Saved on this device only · added to alerts automatically")}</div>
   </div>
-  <h3>${P("บัตรข้อมูลฉุกเฉินของฉัน","My emergency card")}</h3>
-  <div class="card">
+  <details class="edit"><summary class="btn b-soft">${ico("edit")} ${L("แก้ไขบัตรข้อมูล","Edit card")}</summary>
+  <div class="card" style="margin-top:10px">
     <div class="grid2">
       <div><label class="f">${L("ชื่อ","Name")}</label><input class="inp" data-me="name" value="${esc(me.name)}"></div>
       <div><label class="f">${L("เบอร์ของฉัน","My phone")}</label><input class="inp" type="tel" data-me="phone" value="${esc(me.phone)}"></div>
@@ -533,12 +666,12 @@ function vContacts(){
     </div>
     <label class="f">${L("โรคประจำตัว","Medical conditions")}</label><input class="inp" data-me="cond" value="${esc(me.cond)}">
     <label class="f">${L("ยาที่ใช้ประจำ","Regular medication")}</label><input class="inp" data-me="meds" value="${esc(me.meds)}">
-    <p class="note">${P("ข้อมูลเก็บไว้ในเบราว์เซอร์ของเครื่องนี้เท่านั้น และจะใส่ในข้อความแจ้งเหตุให้อัตโนมัติ","Saved only in this browser on this device, and added to your alert message automatically")}</p>
-  </div>
-  <h3>${P("ภาษา","Language")}</h3>
+    <button class="btn b-red" style="margin-top:14px" data-act="savecard">${ico("check")} ${L("บันทึกบัตร","Save card")}</button>
+  </div></details>
+  ${sec(0,"ภาษา","Language")}
   <div class="seg">${[["both","ไทย + EN"],["th","ไทย"],["en","English"]].map(o=>`<button class="${S.lang===o[0]?"on":""}" data-act="setlang" data-l="${o[0]}">${o[1]}</button>`).join("")}</div>
-  <h3>${P("ติดตั้งบนหน้าจอหลัก","Add to home screen")}</h3>
-  <div class="card"><p style="margin:0 0 6px"><b>iPhone (Safari):</b> <span class="muted">${P("แตะปุ่มแชร์ ⬆️ → \"เพิ่มไปยังหน้าจอโฮม\"","Tap Share ⬆️ → \"Add to Home Screen\"")}</span></p><p style="margin:0"><b>Android (Chrome):</b> <span class="muted">${P("แตะ ⋮ → \"เพิ่มลงในหน้าจอหลัก\"","Tap ⋮ → \"Add to Home screen\"")}</span></p></div>
+  ${sec(0,"ติดตั้งบนหน้าจอหลัก","Add to home screen")}
+  <div class="card"><p style="margin:0 0 6px"><b>iPhone (Safari):</b> <span class="muted">${P("แตะปุ่มแชร์ → \"เพิ่มไปยังหน้าจอโฮม\"","Tap Share → \"Add to Home Screen\"")}</span></p><p style="margin:0"><b>Android (Chrome):</b> <span class="muted">${P("แตะ ⋮ → \"ติดตั้งแอป\"","Tap ⋮ → \"Install app\"")}</span></p></div>
   <div class="foot">Help24 · ${PH("ใช้ประกอบการตัดสินใจเท่านั้น ไม่แทนคำแนะนำของเจ้าหน้าที่","Guidance only — always follow emergency staff")}</div>`;
 }
 function contactForm(i){
@@ -567,9 +700,10 @@ function startAlert(id){
   const cs=S.contacts.filter(c=>c.name), c=cat(id); let n=3;
   const draw=()=>document.getElementById("ovl").innerHTML=`<div class="ov"><div class="ovbox">
     <div style="width:76px;height:76px;border-radius:23px;background:${c.c};display:grid;place-items:center;margin:0 auto 8px">${cIco(c,42)}</div>${L(c.th,c.en)}
-    <div class="count">${n}</div>
-    <p class="muted" style="margin:0 0 14px">${cs.length?PH("กำลังเตรียมแจ้งเหตุถึง "+cs.map(x=>x.name).join(", "),"Preparing alert to "+cs.map(x=>x.name).join(", ")):PH("กำลังเตรียมแจ้งเหตุ","Preparing alert")}</p>
-    <div class="row"><button class="btn b-soft" data-act="cancelcd">${L("ยกเลิก","Cancel")}</button><button class="btn b-red" data-act="sendnow">${L("ส่งเลย","Send now")}</button></div></div></div>`;
+    <div class="cring"><svg viewBox="0 0 124 124" aria-hidden="true"><circle cx="62" cy="62" r="58" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="5" stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="${364.4*(3-n)/3}" transform="rotate(-90 62 62)"/></svg><span>${n}</span></div>
+    <p style="margin:0;font-weight:500;color:var(--ink2)">${cs.length?P(`กำลังส่งพิกัดถึง ${cs.map(x=>x.name).join(", ")}`,`Sending your location to ${cs.map(x=>x.name).join(", ")}`):P("กำลังเตรียมแจ้งเหตุ","Preparing your alert")}<br>${P(`แล้วโทร ${c.lines[0][0]}`,`then calling ${c.lines[0][0]}`)}</p>
+    ${S.lang==="both"?`<p class="muted" style="margin:2px 0 16px;font-size:12.5px">${cs.length?`Sending your location to ${cs.map(x=>esc(x.name)).join(", ")}, then calling ${c.lines[0][0]}`:`Preparing your alert, then calling ${c.lines[0][0]}`}</p>`:`<div style="height:14px"></div>`}
+    <div class="row"><button class="btn b-soft" data-act="cancelcd">${ico("x")} ${L("ยกเลิก","Cancel")}</button><button class="btn b-red" data-act="sendnow">${ico("send")} ${L("ส่งเลย","Send now")}</button></div></div></div>`;
   draw();
   clearInterval(cdTimer);
   cdTimer=setInterval(()=>{n--; if(n<=0){openAlert(id);} else draw();},1000);
@@ -657,6 +791,8 @@ document.addEventListener("click",e=>{
   else if(a==="ask") ask();
   else if(a==="clearchat"){chat=[];render();}
   else if(a==="relocate"){locate();rerenderAlert();}
+  else if(a==="markshared"){ if(alertState){ alertState.shared=true; setTimeout(()=>{ if(view==="alert") rerenderAlert(); },400); } }
+  else if(a==="savecard"){ save(); render(); toast(P("บันทึกบัตรแล้ว","Card saved")); }
   else if(a==="sharephotos") sharePhotos();
 });
 let pendingAlert=null;
