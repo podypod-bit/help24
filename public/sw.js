@@ -1,5 +1,5 @@
 // Help24 service worker: the app shell works offline (guide, hotlines, contacts).
-const VERSION = "help24-v2";
+const VERSION = "help24-v3";
 const SHELL = ["/", "/index.html", "/manifest.webmanifest", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (e) => {

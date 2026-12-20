@@ -317,6 +317,25 @@ details.edit summary::-webkit-details-marker{display:none}
 .crow .tools button,.crow .tools a{white-space:nowrap}
 .hl .rbtn.soft{width:36px;height:36px}
 .hl .rbtn.soft svg.ico{width:16px;height:16px}
+.callopt{display:flex;align-items:center;gap:10px;margin:16px 0 6px;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;text-align:left;cursor:pointer;background:var(--surface)}
+.callopt input{position:absolute;opacity:0;width:1px;height:1px}
+.callopt .box{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;color:transparent;flex:none}
+.callopt.on{border-color:var(--red);background:var(--red-t)}
+.callopt.on .box{background:var(--red);border-color:var(--red);color:#fff}
+.callopt input:focus-visible + .box{outline:3px solid var(--blue);outline-offset:2px}
+.callopt .th{font-size:15px;font-weight:600}
+.callwarn{display:flex;gap:6px;align-items:flex-start;text-align:left;font-size:12.5px;color:var(--amber);margin:0 0 16px;line-height:1.45}
+.callwarn svg.ico{width:14px;height:14px;margin-top:2px}
+.switch{display:flex;align-items:center;gap:12px;cursor:pointer;margin-bottom:10px}
+.switch input{position:absolute;opacity:0;width:1px;height:1px}
+.switch .sw{width:50px;height:30px;border-radius:999px;background:var(--line);position:relative;flex:none;transition:background .15s}
+.switch .sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:left .15s}
+.switch input:checked + .sw{background:var(--green)}
+.switch input:checked + .sw::after{left:23px}
+.switch input:focus-visible + .sw{outline:3px solid var(--blue);outline-offset:2px}
+.card > .switch:last-child{margin-bottom:0}
+.live{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--green);margin-right:6px;animation:livep 1.4s infinite}
+@keyframes livep{0%{box-shadow:0 0 0 0 rgba(22,135,90,.6)}100%{box-shadow:0 0 0 9px rgba(22,135,90,0)}}
 </style>
 
 </head>
@@ -480,7 +499,7 @@ const cIco=(c,sz=24)=>svgP(CI[c.id][0],sz,CI[c.id][1]);
 
 
 /* ---------- state ---------- */
-let S = {lang:null,contacts:[],me:{},prov:""};
+let S = {lang:null,contacts:[],me:{},prov:"",track:true};
 try{const s=JSON.parse(localStorage.getItem("help24")||"null"); if(s) S=Object.assign(S,s);}catch(e){}
 if(!S.lang){const nl=(navigator.language||"th").toLowerCase(); S.lang = nl.startsWith("th")?"both":"en";}
 function save(){try{localStorage.setItem("help24",JSON.stringify(S));}catch(e){}}
@@ -522,7 +541,7 @@ function renderChrome(){
   const active = view==="alert"?"home":view==="gdetail"?"guide":view;
   document.getElementById("tabs").innerHTML = TABS.map(t=>`<button class="tab ${active===t[0]?"on":""}" data-act="go" data-v="${t[0]}"><span class="i">${ico(t[1],26)}</span>${L(t[2],t[3])}</button>`).join("");
 }
-function go(v,p){view=v;param=p??null;render();window.scrollTo(0,0);}
+function go(v,p){ if(view==="alert"&&v!=="alert") stopTracking(); view=v;param=p??null;render();window.scrollTo(0,0);}
 
 /* ---------- views ---------- */
 function phTitle(th,en){return `<div class="phead"><div class="q">${L(th,en)}</div></div>`;}
@@ -534,7 +553,7 @@ function recipStrip(){
 function vHome(){
   return `<div class="phead"><div class="q">${L("เกิดอะไรขึ้น?","What's happening?")}</div><div style="font-size:13px;color:var(--tone-sub);margin-top:4px">${P("แตะ 1 ครั้ง = แจ้งเหตุ · กดค้าง = ดูวิธีรับมือ","Tap once to alert · hold for the guide")}</div></div>
   ${recipStrip()}
-  <button class="hero" data-ev="intruder"><span class="top"><span class="ic">${svgP(CI.intruder[0],42,"#fff")}</span><span class="grow">${L("มีคนร้าย / ถูกบุกรุก","Intruder / Criminal")}</span></span><span class="sub"><span>${ico("cam")}${P("ถ่ายรูป","Photo")}</span><span>${ico("pin")}${P("ส่งพิกัด","Location")}</span><span>${ico("phone")}${P("โทร 191","Call 191")}</span></span></button>
+  <button class="hero" data-ev="intruder"><span class="top"><span class="ic">${svgP(CI.intruder[0],42,"#fff")}</span><span class="grow">${L("มีคนร้าย / ถูกบุกรุก","Intruder / Criminal")}</span></span><span class="sub"><span>${ico("cam")}${P("ถ่ายรูป","Photo")}</span><span>${ico("pin")}${P("ส่งพิกัด","Location")}</span><span>${ico("phone")}${P("โทร 191 (เลือกได้)","Call 191 (optional)")}</span></span></button>
   <div class="grid">${HOME.map(id=>{const c=cat(id);return `<button class="ev" data-ev="${id}"><span class="ic" style="background:${c.c}">${cIco(c,34)}</span>${L(c.th,c.en)}</button>`;}).join("")}</div>
   <div class="foot">${PH("เหตุอันตรายต่อชีวิต โทร 191 / 1669 / 199 ก่อนเสมอ","If life is in danger, call 191 / 1669 / 199 first")}</div>`;
 }
@@ -545,14 +564,15 @@ function vAlert(){
   const a=alertState, c=cat(a.id), cs=S.contacts.filter(x=>x.name), msg=buildMsg();
   const now=new Date().toLocaleTimeString(S.lang==="en"?"en-GB":"th-TH",{hour:"2-digit",minute:"2-digit"});
   const chip=(on,ic,th,en)=>`<span class="${on?"":"off"}">${ico(on?"check":ic)}${P(th,en)}</span>`;
-  const locBox = a.lat ? `<div class="status ok">${P("ได้พิกัดแล้ว","Location found")} (±${Math.round(a.acc||0)} ${P("ม.","m")})</div>
+  const tStr = a.updatedAt ? new Date(a.updatedAt).toLocaleTimeString(S.lang==="en"?"en-GB":"th-TH") : "";
+  const locBox = `<label class="switch"><span class="grow">${L("ติดตามพิกัดต่อเนื่อง","Live GPS tracking")}<span class="muted" style="display:block;font-size:12.5px">${a.tracking?P("อัปเดตตำแหน่งอัตโนมัติขณะเปิดหน้านี้","Keeps updating while this screen is open"):P("ใช้พิกัดครั้งเดียว","Uses one location fix")}</span></span><input type="checkbox" data-act="tracklive" ${a.tracking?"checked":""}><span class="sw"></span></label>` + (a.lat ? `<div class="status ok">${a.tracking?`<span class="live"></span>`:""}${P(a.tracking?"กำลังติดตามพิกัด":"ได้พิกัดแล้ว",a.tracking?"Tracking live":"Location found")} (±${Math.round(a.acc||0)} ${P("ม.","m")})${a.tracking?` · ${P("อัปเดต","updated")} ${tStr} · ${a.updates} ${P("ครั้ง","fixes")}`:""}</div>
       <a class="mapbox" href="https://www.google.com/maps/search/?api=1&query=${a.lat},${a.lng}" target="_blank" rel="noopener"><i style="left:-20px;top:38px;width:440px;height:13px;transform:rotate(-7deg)"></i><i style="left:-20px;top:80px;width:440px;height:9px;transform:rotate(4deg)"></i><i style="left:30%;top:-20px;width:12px;height:160px;transform:rotate(12deg)"></i><i style="left:72%;top:-20px;width:9px;height:160px;transform:rotate(-6deg)"></i><span class="pinm">${ico("pin",22)}</span><small>${P("เปิดแผนที่","Open map")}</small></a>`
     : a.locTried ? `<div class="status bad">${P("หาพิกัดไม่ได้ — อนุญาตให้เบราว์เซอร์ใช้ตำแหน่ง แล้วกดลองอีกครั้ง หรือพิมพ์จุดสังเกตด้านล่าง","Couldn't get GPS — allow location for this site and try again, or type a landmark below")}</div><button class="btn b-soft b-sm" style="margin-top:8px" data-act="relocate">${P("ลองหาพิกัดอีกครั้ง","Try again")}</button>`
-    : `<div class="status">${P("กำลังหาพิกัด GPS...","Getting GPS location...")}</div>`;
+    : `<div class="status">${P("กำลังหาพิกัด GPS...","Getting GPS location...")}</div>`);
   const nums=cs.map(x=>x.phone).filter(Boolean);
   return `<div class="phead">${back("home","กลับหน้าแรก","Back")}
     <div class="ttl"><span class="ib">${svgP(CI[c.id][0],36,"#fff")}</span><div class="grow">${L(c.th,c.en)}<div style="font-size:12.5px;color:var(--tone-sub)">${P("แจ้งเหตุเวลา","Started")} ${now}</div></div></div>
-    <div class="chips">${chip(!!a.lat,"pin","พิกัด","Location")}${c.cam?chip(a.photos.length>0,"cam","รูปถ่าย","Photos"):""}${chip(!!a.shared,"send","ส่ง LINE","LINE")}${chip(false,"phone","โทร "+c.lines[0][0],"Call "+c.lines[0][0])}</div></div>
+    <div class="chips">${chip(!!a.lat,"pin","พิกัด","Location")}${c.cam?chip(a.photos.length>0,"cam","รูปถ่าย","Photos"):""}${chip(!!a.shared,"send","ส่ง LINE","LINE")}${(a.callAgency?chip(true,"phone","โทร "+c.lines[0][0],"Called "+c.lines[0][0]):`<span class="off">${ico("phone")}${P("ยังไม่โทร "+c.lines[0][0],"Not calling "+c.lines[0][0])}</span>`)}</div></div>
   ${sec(1,"โทรหน่วยงาน","Call for help")}
   ${c.lines.slice(0,2).map((l,i)=>`<a class="bigcall ${i?"alt":""}" href="tel:${l[0]}"><span class="num">${l[0]}</span><span class="grow">${L(l[1],l[2])}</span><span class="phone">${ico("phone",26)}</span></a>`).join("")}
   ${sec(2,"ตำแหน่ง","Location")}
@@ -570,6 +590,7 @@ function vAlert(){
   <div class="card stack">
     <div class="msg">${esc(msg)}</div>
     <a class="btn b-line" data-act="markshared" href="${lineShare(msg)}" target="_blank" rel="noopener">${ico("send")} ${L("ส่งทาง LINE (เลือกแชตแล้วกดส่ง)","Send via LINE (pick a chat, tap send)")}</a>
+    ${a.tracking&&a.lat&&a.updates>1?`<a class="btn b-soft" href="${lineShare(P("📍 ตำแหน่งล่าสุด ","📍 Latest location ")+tStr+"\nhttps://maps.google.com/?q="+a.lat.toFixed(6)+","+a.lng.toFixed(6)+"\n— Help24")}" target="_blank" rel="noopener">${ico("pin")} ${L("ส่งพิกัดล่าสุดทาง LINE","Send latest location via LINE")}</a>`:""}
     ${nums.length?`<a class="btn b-soft" href="${smsLink(nums,msg)}">${ico("msg")} ${L(`SMS ถึงผู้ติดต่อทั้งหมด (${nums.length})`,`SMS all contacts (${nums.length})`)}</a>`:""}
     <button class="btn b-soft" data-act="copymsg">${ico("copy")} ${L("คัดลอกข้อความ","Copy message")}</button>
     ${cs.length?`<div>${cs.map((x,i)=>contactRow(x,i,false)).join("")}</div>`:`<button class="recip warn" data-act="go" data-v="contacts">${ico("alert")} <span class="grow">${L("เพิ่มผู้ติดต่อฉุกเฉินเพื่อส่งได้เร็วขึ้น","Add emergency contacts for faster alerts")}</span></button>`}
@@ -627,7 +648,8 @@ function buildMsg(){
   const med=[]; if(me.blood) med.push((en?"Blood ":"กรุ๊ปเลือด ")+me.blood); if(me.allergy) med.push((en?"Allergies: ":"แพ้: ")+me.allergy); if(me.cond) med.push((en?"Conditions: ":"โรคประจำตัว: ")+me.cond); if(me.meds) med.push((en?"Meds: ":"ยาประจำ: ")+me.meds);
   if(med.length) L1.push((en?"Health: ":"สุขภาพ: ")+med.join(", "));
   if(a.photos.length) L1.push(en?`📷 ${a.photos.length} photo(s) to follow`:`📷 มีรูปถ่าย ${a.photos.length} รูป จะส่งตามไป`);
-  L1.push(en?`Called: ${c.lines[0][0]} — please call me back`:`โทรแจ้ง ${c.lines[0][0]} แล้ว — ช่วยโทรกลับด้วย`);
+  if(a.tracking&&a.updatedAt) L1.push((en?"Live location, updated ":"ติดตามพิกัดต่อเนื่อง อัปเดตล่าสุด ")+new Date(a.updatedAt).toLocaleTimeString(en?"en-GB":"th-TH",{hour:"2-digit",minute:"2-digit"}));
+  L1.push(a.callAgency ? (en?`Calling ${c.lines[0][0]} — please call me back`:`กำลังโทร ${c.lines[0][0]} — ช่วยโทรกลับด้วย`) : (en?`Please call me back urgently`:`ช่วยโทรกลับด่วน`));
   L1.push("— Help24");
   return L1.join("\n");
 }
@@ -668,6 +690,8 @@ function vContacts(){
     <label class="f">${L("ยาที่ใช้ประจำ","Regular medication")}</label><input class="inp" data-me="meds" value="${esc(me.meds)}">
     <button class="btn b-red" style="margin-top:14px" data-act="savecard">${ico("check")} ${L("บันทึกบัตร","Save card")}</button>
   </div></details>
+  ${sec(0,"ตั้งค่า","Settings")}
+  <div class="card"><label class="switch"><span class="grow">${L("ติดตามพิกัด GPS ต่อเนื่องเมื่อแจ้งเหตุ","Live GPS tracking during alerts")}<span class="muted" style="display:block;font-size:12.5px">${P("อัปเดตตำแหน่งในแผนที่และข้อความแจ้งเหตุอัตโนมัติ ขณะเปิดหน้าแจ้งเหตุ","Keeps your map and alert message up to date while the alert screen is open")}</span></span><input type="checkbox" data-act="trackpref" ${S.track!==false?"checked":""}><span class="sw"></span></label></div>
   ${sec(0,"ภาษา","Language")}
   <div class="seg">${[["both","ไทย + EN"],["th","ไทย"],["en","English"]].map(o=>`<button class="${S.lang===o[0]?"on":""}" data-act="setlang" data-l="${o[0]}">${o[1]}</button>`).join("")}</div>
   ${sec(0,"ติดตั้งบนหน้าจอหลัก","Add to home screen")}
@@ -696,13 +720,17 @@ function render(){
 
 /* ---------- alert flow ---------- */
 let cdTimer=null;
+let pendingCall=false;
 function startAlert(id){
-  const cs=S.contacts.filter(c=>c.name), c=cat(id); let n=3;
+  const cs=S.contacts.filter(c=>c.name), c=cat(id); let n=3; pendingCall=false;
+  const num=c.lines[0][0];
   const draw=()=>document.getElementById("ovl").innerHTML=`<div class="ov"><div class="ovbox">
     <div style="width:76px;height:76px;border-radius:23px;background:${c.c};display:grid;place-items:center;margin:0 auto 8px">${cIco(c,42)}</div>${L(c.th,c.en)}
     <div class="cring"><svg viewBox="0 0 124 124" aria-hidden="true"><circle cx="62" cy="62" r="58" fill="none" stroke="rgba(255,255,255,.9)" stroke-width="5" stroke-linecap="round" stroke-dasharray="364.4" stroke-dashoffset="${364.4*(3-n)/3}" transform="rotate(-90 62 62)"/></svg><span>${n}</span></div>
-    <p style="margin:0;font-weight:500;color:var(--ink2)">${cs.length?P(`กำลังส่งพิกัดถึง ${cs.map(x=>x.name).join(", ")}`,`Sending your location to ${cs.map(x=>x.name).join(", ")}`):P("กำลังเตรียมแจ้งเหตุ","Preparing your alert")}<br>${P(`แล้วโทร ${c.lines[0][0]}`,`then calling ${c.lines[0][0]}`)}</p>
-    ${S.lang==="both"?`<p class="muted" style="margin:2px 0 16px;font-size:12.5px">${cs.length?`Sending your location to ${cs.map(x=>esc(x.name)).join(", ")}, then calling ${c.lines[0][0]}`:`Preparing your alert, then calling ${c.lines[0][0]}`}</p>`:`<div style="height:14px"></div>`}
+    <p style="margin:0;font-weight:500;color:var(--ink2)">${cs.length?P(`กำลังส่งพิกัดถึง ${cs.map(x=>x.name).join(", ")}`,`Sending your location to ${cs.map(x=>x.name).join(", ")}`):P("กำลังเตรียมแจ้งเหตุ","Preparing your alert")}</p>
+    ${S.lang==="both"?`<p class="muted" style="margin:2px 0 0;font-size:12.5px">${cs.length?`Sending your location to ${cs.map(x=>esc(x.name)).join(", ")}`:`Preparing your alert`}</p>`:""}
+    <label class="callopt ${pendingCall?"on":""}"><input type="checkbox" data-act="callopt" ${pendingCall?"checked":""}><span class="box">${ico("check",16)}</span><span class="grow">${L(`โทร ${num} ทันทีหลังนับถอยหลัง`,`Call ${num} right after the countdown`)}</span></label>
+    <p class="callwarn">${ico("warn",14)}${P("ติ๊กเฉพาะเหตุจริง · การแจ้งเหตุเท็จต่อเจ้าหน้าที่มีความผิดตามกฎหมาย","Tick only for a real emergency · false reports to officials are a crime")}</p>
     <div class="row"><button class="btn b-soft" data-act="cancelcd">${ico("x")} ${L("ยกเลิก","Cancel")}</button><button class="btn b-red" data-act="sendnow">${ico("send")} ${L("ส่งเลย","Send now")}</button></div></div></div>`;
   draw();
   clearInterval(cdTimer);
@@ -710,18 +738,29 @@ function startAlert(id){
 }
 function openAlert(id){
   clearInterval(cdTimer); document.getElementById("ovl").innerHTML="";
-  alertState={id,lat:null,lng:null,acc:null,locTried:false,place:"",note:"",photos:[],files:[]};
+  stopTracking();
+  alertState={id,lat:null,lng:null,acc:null,locTried:false,place:"",note:"",photos:[],files:[],callAgency:pendingCall,tracking:!!S.track,updates:0,updatedAt:null};
   go("alert");
+  if(pendingCall){ try{ window.location.href="tel:"+cat(id).lines[0][0]; }catch(e){} }
   locate();
 }
+/* ---------- GPS: one fix, or live tracking (watchPosition) while the alert screen is open ---------- */
+let watchId=null, lastRender=0;
+function stopTracking(){ if(watchId!=null){ try{navigator.geolocation.clearWatch(watchId);}catch(e){} watchId=null; } }
+function applyFix(a,p){ a.lat=p.coords.latitude; a.lng=p.coords.longitude; a.acc=p.coords.accuracy; a.updatedAt=Date.now(); a.updates++; a.locTried=true; }
 function locate(){
   const a=alertState; if(!a) return;
-  a.locTried=false;
-  const done=()=>{a.locTried=true; if(view==="alert"&&alertState===a) rerenderAlert();};
+  a.locTried=false; stopTracking();
+  const redraw=(force)=>{ if(view!=="alert"||alertState!==a) return; const now=Date.now(); if(force||now-lastRender>4000){ lastRender=now; rerenderAlert(); } };
+  const fail=()=>{a.locTried=true; redraw(true);};
   try{
-    if(!navigator.geolocation) return done();
-    navigator.geolocation.getCurrentPosition(p=>{a.lat=p.coords.latitude;a.lng=p.coords.longitude;a.acc=p.coords.accuracy;done();},done,{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
-  }catch(e){done();}
+    if(!navigator.geolocation) return fail();
+    if(a.tracking){
+      watchId=navigator.geolocation.watchPosition(p=>{ const first=!a.lat; applyFix(a,p); redraw(first); }, ()=>{ if(!a.lat) fail(); }, {enableHighAccuracy:true,timeout:15000,maximumAge:5000});
+    } else {
+      navigator.geolocation.getCurrentPosition(p=>{applyFix(a,p);redraw(true);},fail,{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+    }
+  }catch(e){fail();}
 }
 function rerenderAlert(){const y=window.scrollY;const f=document.activeElement?.dataset?.in;render();window.scrollTo(0,y);if(f){const el=document.querySelector(`[data-in="${f}"]`);if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length);}}}
 
@@ -806,6 +845,9 @@ document.addEventListener("input",e=>{
 });
 document.addEventListener("change",e=>{
   const t=e.target;
+  if(t.dataset.act==="callopt"){ pendingCall=t.checked; const l=t.closest(".callopt"); if(l) l.classList.toggle("on",pendingCall); return; }
+  if(t.dataset.act==="tracklive"&&alertState){ alertState.tracking=t.checked; locate(); rerenderAlert(); return; }
+  if(t.dataset.act==="trackpref"){ S.track=t.checked; save(); toast(t.checked?P("เปิดติดตามพิกัดแล้ว","Live tracking on"):P("ปิดติดตามพิกัดแล้ว","Live tracking off")); return; }
   if(t.dataset.act==="prov"){S.prov=t.value;save();render();}
   else if(t.dataset.me!==undefined){S.me=S.me||{};S.me[t.dataset.me]=t.value;save();}
   else if(t.dataset.act==="photo"&&t.files&&t.files.length&&alertState){
