@@ -1,0 +1,70 @@
+# Builds an installable Android APK of the Help24 app (mobile/) on every push that changes it.
+# Download it from the run's "Artifacts", or from the "android-latest" release.
+name: Android APK
+
+on:
+  push:
+    branches: [main]
+    paths: ["mobile/**", ".github/workflows/android-apk.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Install packages
+        run: npm ci
+
+      - name: Generate the native Android project
+        run: npx expo prebuild --platform android --no-install
+        env:
+          CI: "1"
+
+      - name: Build the APK
+        working-directory: mobile/android
+        run: ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,armeabi-v7a
+
+      - name: Name the APK
+        run: |
+          mkdir -p ../out
+          cp android/app/build/outputs/apk/release/app-release.apk ../out/Help24.apk
+          ls -lh ../out
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Help24-android-apk
+          path: out/Help24.apk
+
+      - name: Publish to the "android-latest" release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-latest
+          name: Help24 Android (ล่าสุด)
+          body: |
+            ไฟล์ติดตั้งแอป Help24 สำหรับ Android รุ่นล่าสุด (build อัตโนมัติจาก commit ${{ github.sha }})
+            ดาวน์โหลด Help24.apk บนมือถือ แล้วกดติดตั้ง (อนุญาต "ติดตั้งแอปที่ไม่รู้จัก" หากระบบถาม)
+          files: out/Help24.apk
+          prerelease: true
+          make_latest: false

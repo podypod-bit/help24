@@ -22,7 +22,8 @@
           "tel",
           "sms"
         ]
-      }
+      },
+      "buildNumber": "1"
     },
     "android": {
       "package": "com.help24.app",
@@ -37,7 +38,8 @@
         "ACCESS_FINE_LOCATION",
         "CAMERA"
       ],
-      "predictiveBackGestureEnabled": false
+      "predictiveBackGestureEnabled": false,
+      "versionCode": 1
     },
     "web": {
       "favicon": "./assets/favicon.png",
@@ -54,11 +56,11 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#FFFFFF",
+          "backgroundColor": "#FFC845",
           "image": "./assets/splash-icon.png",
           "imageWidth": 160,
           "dark": {
-            "backgroundColor": "#0E141C"
+            "backgroundColor": "#1E2A5E"
           }
         }
       ],
@@ -78,7 +80,7 @@
       ]
     ],
     "extra": {
-      "alertServerUrl": "",
+      "alertServerUrl": "https://help24.podypod.workers.dev/api",
       "lineOaId": ""
     },
     "experiments": {

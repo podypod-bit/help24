@@ -5,8 +5,9 @@ import Constants from "expo-constants";
  * Set "extra.alertServerUrl" in app.json to the server in /server (see README).
  * Empty = feature hidden; the app then opens LINE with the message ready to send.
  */
-export const ALERT_SERVER: string = ((Constants.expoConfig?.extra as any)?.alertServerUrl || "").replace(/\/$/, "");
 export const LINE_OA_ID: string = (Constants.expoConfig?.extra as any)?.lineOaId || "";
+// Automatic alerts need both the server and the LINE Official Account; until lineOaId is set the feature stays hidden.
+export const ALERT_SERVER: string = LINE_OA_ID ? ((Constants.expoConfig?.extra as any)?.alertServerUrl || "").replace(/\/$/, "") : "";
 
 export async function sendAuto(pairCode: string, secret: string, text: string, lat?: number, lng?: number, photoBase64?: string | null) {
   if (!ALERT_SERVER) return { ok: false, sent: 0 };

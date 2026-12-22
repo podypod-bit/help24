@@ -75,3 +75,28 @@ Worker › Settings › **Variables and Secrets** › Add › Secret
   cd mobile && npm install && ./build-web.sh
   ```
   แล้ว commit + push ขึ้น `main` — Cloudflare จะ deploy ให้อัตโนมัติ
+
+## ใช้งานบน iOS / Android
+
+**1) ติดตั้งจากเว็บ (ได้ทันที ทั้ง iPhone และ Android)**
+- Android (Chrome): เปิด https://help24.podypod.workers.dev/app → เมนู ⋮ → "ติดตั้งแอป" / "เพิ่มลงในหน้าจอหลัก"
+- iPhone (Safari): เปิดลิงก์เดียวกัน → ปุ่มแชร์ → "เพิ่มไปยังหน้าจอโฮม"
+
+**2) แอป Android จริง (APK)** — GitHub Actions build ให้อัตโนมัติทุกครั้งที่แก้ `mobile/`
+- ดาวน์โหลด: https://github.com/podypod-bit/help24/releases/tag/android-latest → `Help24.apk`
+- สั่ง build เองได้ที่แท็บ Actions → "Android APK" → Run workflow
+- APK นี้เซ็นด้วยคีย์ทดสอบ เหมาะสำหรับแจกใช้ภายใน ถ้าจะขึ้น Google Play ใช้ EAS (ข้อ 3)
+
+**3) ขึ้น App Store / Google Play (EAS Build)**
+ต้องมีบัญชี Expo (ฟรี), Apple Developer ($99/ปี) และ Google Play Console ($25 ครั้งเดียว)
+```bash
+cd mobile
+npm install -g eas-cli
+eas login
+eas build --platform ios --profile production      # build สำหรับ App Store / TestFlight
+eas build --platform android --profile production  # .aab สำหรับ Google Play
+eas submit --platform ios                           # ส่งขึ้น TestFlight
+```
+ทดสอบบน iPhone ก่อนขึ้นสโตร์: `eas build --platform ios --profile preview` (ต้องลงทะเบียน UDID เครื่อง)
+
+**แจ้ง LINE อัตโนมัติ:** ตั้ง `extra.lineOaId` ใน `mobile/app.json` เป็น ID ของ LINE OA (เช่น `@help24`) และตั้ง secret LINE ใน Cloudflare — จากนั้นฟีเจอร์จะเปิดเองในแอป
