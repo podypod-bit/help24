@@ -123,9 +123,13 @@ function Shell() {
 }
 
 export default function App() {
-  const [loaded] = useFonts({
+  const [fontsLoaded, fontError] = useFonts({
     Prompt_400Regular, Prompt_500Medium, Prompt_600SemiBold, Prompt_700Bold, Prompt_800ExtraBold,
   });
+  // Never stay blank: open with the system font if the fonts fail or take too long
+  const [timedOut, setTimedOut] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setTimedOut(true), 4000); return () => clearTimeout(t); }, []);
+  const loaded = fontsLoaded || !!fontError || timedOut;
   useEffect(() => { if (loaded) SplashScreen.hideAsync().catch(() => {}); }, [loaded]);
   if (!loaded) return null;
   return (

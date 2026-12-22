@@ -72,7 +72,6 @@ Worker › Settings › **Variables and Secrets** › Add › Secret
 - เวอร์ชันเว็บของแอปเปิดได้ที่ `/app` เช่น https://help24.podypod.workers.dev/app
 - อัปเดตเวอร์ชันเว็บของแอป:
   ```bash
-  cd mobile && npm install && npx expo export --platform web
-  rm -rf ../public/app && cp -r dist ../public/app && rm -f ../public/app/metadata.json
+  cd mobile && npm install && ./build-web.sh
   ```
   แล้ว commit + push ขึ้น `main` — Cloudflare จะ deploy ให้อัตโนมัติ
