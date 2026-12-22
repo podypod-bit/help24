@@ -1,0 +1,7 @@
+{
+  "CFBundleDisplayName": "Help24",
+  "NSLocationWhenInUseUsageDescription": "Help24 ใช้ตำแหน่งของคุณเพื่อส่งพิกัดให้ผู้ติดต่อฉุกเฉิน และค้นหาสถานีตำรวจ โรงพยาบาล และหน่วยงานใกล้ตัว",
+  "NSCameraUsageDescription": "Help24 ใช้กล้องเพื่อถ่ายรูปหลักฐานเมื่อแจ้งเหตุ",
+  "NSPhotoLibraryUsageDescription": "Help24 ใช้รูปภาพเพื่อแนบไปกับข้อความแจ้งเหตุ",
+  "NSMicrophoneUsageDescription": "Help24 ไม่บันทึกเสียง แต่ระบบกล้องอาจขอสิทธิ์นี้"
+}

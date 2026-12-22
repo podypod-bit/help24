@@ -3,3 +3,8 @@ node_modules/
 .dev.vars
 .env*
 .DS_Store
+
+# Mobile app (Expo)
+mobile/node_modules/
+mobile/dist/
+mobile/.expo/

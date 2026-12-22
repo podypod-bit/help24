@@ -1,0 +1,7 @@
+{
+  "CFBundleDisplayName": "Help24",
+  "NSLocationWhenInUseUsageDescription": "Help24 uses your location to share it with your emergency contacts and to find nearby police, hospitals and other help.",
+  "NSCameraUsageDescription": "Help24 uses the camera to take evidence photos when you send an alert.",
+  "NSPhotoLibraryUsageDescription": "Help24 uses photos to attach them to your alert message.",
+  "NSMicrophoneUsageDescription": "Help24 does not record audio, but the camera may ask for this permission."
+}

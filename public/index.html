@@ -696,6 +696,7 @@ function vContacts(){
   <div class="seg">${[["both","ไทย + EN"],["th","ไทย"],["en","English"]].map(o=>`<button class="${S.lang===o[0]?"on":""}" data-act="setlang" data-l="${o[0]}">${o[1]}</button>`).join("")}</div>
   ${sec(0,"ติดตั้งบนหน้าจอหลัก","Add to home screen")}
   <div class="card"><p style="margin:0 0 6px"><b>iPhone (Safari):</b> <span class="muted">${P("แตะปุ่มแชร์ → \"เพิ่มไปยังหน้าจอโฮม\"","Tap Share → \"Add to Home Screen\"")}</span></p><p style="margin:0"><b>Android (Chrome):</b> <span class="muted">${P("แตะ ⋮ → \"ติดตั้งแอป\"","Tap ⋮ → \"Install app\"")}</span></p></div>
+  <a class="btn b-soft" style="margin-top:12px" href="/app/">${ico("send")} ${L("ลองแอป Help24 เวอร์ชันแอปมือถือ","Try the Help24 app version")}</a>
   <div class="foot">Help24 · ${PH("ใช้ประกอบการตัดสินใจเท่านั้น ไม่แทนคำแนะนำของเจ้าหน้าที่","Guidance only — always follow emergency staff")}</div>`;
 }
 function contactForm(i){

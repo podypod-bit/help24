@@ -1,0 +1,88 @@
+{
+  "expo": {
+    "name": "Help24",
+    "slug": "help24",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "backgroundColor": "#FFF6E3",
+    "locales": {
+      "th": "./locales/th.json",
+      "en": "./locales/en.json"
+    },
+    "ios": {
+      "bundleIdentifier": "com.help24.app",
+      "supportsTablet": false,
+      "infoPlist": {
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleDevelopmentRegion": "th",
+        "LSApplicationQueriesSchemes": [
+          "line",
+          "tel",
+          "sms"
+        ]
+      }
+    },
+    "android": {
+      "package": "com.help24.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#D3202E",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "permissions": [
+        "ACCESS_COARSE_LOCATION",
+        "ACCESS_FINE_LOCATION",
+        "CAMERA"
+      ],
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png",
+      "output": "single",
+      "name": "Help24 — ช่วยเหลือฉุกเฉิน 24 ชม.",
+      "shortName": "Help24",
+      "lang": "th",
+      "themeColor": "#FFC845",
+      "backgroundColor": "#FFF6E3"
+    },
+    "plugins": [
+      "expo-font",
+      "expo-localization",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#FFFFFF",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "dark": {
+            "backgroundColor": "#0E141C"
+          }
+        }
+      ],
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Help24 ใช้ตำแหน่งของคุณเพื่อส่งพิกัดให้ผู้ติดต่อฉุกเฉิน และค้นหาหน่วยงานใกล้ตัว / Help24 uses your location to share it with your emergency contacts and find nearby help."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "cameraPermission": "Help24 ใช้กล้องเพื่อถ่ายรูปหลักฐานเมื่อแจ้งเหตุ / Help24 uses the camera for evidence photos.",
+          "photosPermission": false,
+          "microphonePermission": false
+        }
+      ]
+    ],
+    "extra": {
+      "alertServerUrl": "",
+      "lineOaId": ""
+    },
+    "experiments": {
+      "baseUrl": "/app"
+    }
+  }
+}

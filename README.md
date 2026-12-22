@@ -65,3 +65,14 @@ Worker › Settings › **Variables and Secrets** › Add › Secret
 - GPS กล้อง และการส่งรูปทาง LINE ต้องเปิดผ่าน https (workers.dev หรือโดเมนจริง) จึงจะทำงาน
 - iPhone: เปิดใน Safari › ปุ่มแชร์ › "เพิ่มไปยังหน้าจอโฮม" · Android: Chrome › ⋮ › "ติดตั้งแอป"
 - ข้อความ "ใช้ประกอบการตัดสินใจเท่านั้น" — ในเหตุอันตรายต่อชีวิตให้โทร 191 / 1669 / 199 ก่อนเสมอ
+
+## แอปมือถือ (Expo) — `mobile/`
+
+- โค้ดแอป iOS/Android อยู่ในโฟลเดอร์ `mobile/` (Expo SDK 58)
+- เวอร์ชันเว็บของแอปเปิดได้ที่ `/app` เช่น https://help24.podypod.workers.dev/app
+- อัปเดตเวอร์ชันเว็บของแอป:
+  ```bash
+  cd mobile && npm install && npx expo export --platform web
+  rm -rf ../public/app && cp -r dist ../public/app && rm -f ../public/app/metadata.json
+  ```
+  แล้ว commit + push ขึ้น `main` — Cloudflare จะ deploy ให้อัตโนมัติ
